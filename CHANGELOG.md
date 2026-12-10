@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v8.1.0](https://github.com/voxpupuli/puppet-snmp/tree/v8.1.0) (2026-12-10)
+
+[Full Changelog](https://github.com/voxpupuli/puppet-snmp/compare/v8.0.0...v8.1.0)
+
+**Implemented enhancements:**
+
+- puppetlabs/stdlib: Allow 10.x [\#337](https://github.com/voxpupuli/puppet-snmp/pull/337) ([bastelfreak](https://github.com/bastelfreak))
+
+**Merged pull requests:**
+
+- Extend localized keys longer than the auth digest \(fix AES-256 with SHA/MD5\) [\#339](https://github.com/voxpupuli/puppet-snmp/pull/339) ([silug](https://github.com/silug))
+
 ## [v8.0.0](https://github.com/voxpupuli/puppet-snmp/tree/v8.0.0) (2026-10-28)
 
 [Full Changelog](https://github.com/voxpupuli/puppet-snmp/compare/v7.3.0...v8.0.0)
