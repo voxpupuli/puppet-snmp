@@ -586,6 +586,42 @@ describe 'snmp::snmpv3_user' do
           is_expected.to contain_file_line('create-snmpv3-user-nonuser')
         }
       end
+
+      { 'SHA' => 'sha_aes256user', 'MD5' => 'md5_aes256user', 'SHA-256' => 'sha256_aes256user' }.each do |authtype, user|
+        describe "with correct authpass and AES-256 privpass for #{user}" do
+          let(:title) { user }
+
+          let :params do
+            {
+              authpass: 'authpass123',
+              authtype: authtype,
+              privpass: 'privpass456',
+              privtype: 'AES-256',
+            }
+          end
+
+          it {
+            is_expected.not_to contain_file_line("create-snmpv3-user-#{user}")
+          }
+        end
+
+        describe "with correct authpass and wrong AES-256 privpass for #{user}" do
+          let(:title) { user }
+
+          let :params do
+            {
+              authpass: 'authpass123',
+              authtype: authtype,
+              privpass: 'wrongprivpass',
+              privtype: 'AES-256',
+            }
+          end
+
+          it {
+            is_expected.to contain_file_line("create-snmpv3-user-#{user}")
+          }
+        end
+      end
     end
   end
 end
