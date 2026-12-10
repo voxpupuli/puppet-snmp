@@ -5,17 +5,20 @@ Puppet::Functions.create_function(:'snmp::snmpv3_usm_hash') do
   #
   # The algorithm is implemented according to RFC-3414 sections A.2.1/A.2.2.
   #
-  # @param authtype The authentication type to calculate. This must either be
-  # 'SHA' or 'MD5'.
+  # @param authtype The authentication type to calculate. This must be 'SHA',
+  # 'SHA-256' or 'MD5'.
   #
   # @param engine The SNMP engine used. The value is used as salt and must
   # match the value used by the SNMP daemon.
   #
   # @param passphrase The passphrase for which the hash is calculated.
   #
-  # @param bits The number of bits the result should be truncated to if it is
-  # longer. If the function is used to calculate the key for the privacy
-  # protocol it must be truncated to exactly 128 bits.
+  # @param bits The length of the result in bits. A longer hash is truncated.
+  # A shorter one is extended as described in draft-blumenthal-aes-usm-04
+  # section 3.1.2.1, which is what Net-SNMP does for AES-192 and AES-256 keys.
+  # If the function is used to calculate the key for the privacy protocol it
+  # must be exactly the key length of that protocol (128 bits for DES and AES,
+  # 256 bits for AES-256).
   #
   # @return [String] The calculated hash.
   #
@@ -64,12 +67,17 @@ Puppet::Functions.create_function(:'snmp::snmpv3_usm_hash') do
     # Calculate hash
     hash = digest_instance.digest
 
-    hexdigest = digest_instance.hexdigest(hash + salt + hash)
+    key = digest_instance.digest(hash + salt + hash)
 
-    # truncate string if requested (each hex char represents 4 bits)
-    hexdigest = hexdigest[0, bits / 4] unless bits.nil?
+    unless bits.nil?
+      # Extend the key if it is too short for the requested length by
+      # appending the digest of the key so far (draft-blumenthal-aes-usm-04
+      # section 3.1.2.1), then truncate it to the requested length.
+      key += digest_instance.digest(key) while key.bytesize * 8 < bits
+      key = key.byteslice(0, bits / 8)
+    end
 
     # Return digest as hexstring
-    '0x' << hexdigest
+    '0x' << key.unpack1('H*')
   end
 end

@@ -59,4 +59,37 @@ describe 'snmp::snmpv3_usm_hash' do
                         .and_return('0x8982e0e549e866db361a6b625d84cccc11162d453ee8ce3a6445c2d6776f0f8b')
     }
   end
+
+  # Keys for an AES-256 user longer than the authentication digest, as stored
+  # by Net-SNMP 5.9.1 in /var/lib/net-snmp/snmpd.conf after
+  # `createUser <user> <authtype> "authpass123" AES-256 "privpass456"`.
+  describe 'with SHA1 hash extended to 256 bits' do
+    it {
+      is_expected.to run.with_params('SHA',
+                                     '0x80001f88808cbaf97fabc71a6b00000000',
+                                     'privpass456',
+                                     256)
+                        .and_return('0x445e237b2f3e6884865237ee48f94431dabf8583c99bba67122906bffccc9605')
+    }
+  end
+
+  describe 'with MD5 hash extended to 256 bits' do
+    it {
+      is_expected.to run.with_params('MD5',
+                                     '0x80001f88808cbaf97fabc71a6b00000000',
+                                     'privpass456',
+                                     256)
+                        .and_return('0x70ca98972b44a8df72cf471d9fdae6444cdc58593ad005a2a7963670816350d0')
+    }
+  end
+
+  describe 'with SHA-256 hash for an AES-256 key' do
+    it {
+      is_expected.to run.with_params('SHA-256',
+                                     '0x80001f88808cbaf97fabc71a6b00000000',
+                                     'privpass456',
+                                     256)
+                        .and_return('0x0ba772370e72de034ea9e8d132aa9236c728978ec136002fdcfb5b5d64f9aef3')
+    }
+  end
 end
