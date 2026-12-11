@@ -844,7 +844,8 @@ The following parameters are available in the `snmp::snmpv3_user` defined type:
 Data type: `Variant[String[8], Sensitive[String[8]]]`
 
 Authentication password for the user. May be given as Sensitive; the
-createUser line is then marked Sensitive too (redacted in reports/PuppetDB).
+createUser line is then marked Sensitive too: redacted in reports and not
+submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
 
 ##### <a name="-snmp--snmpv3_user--authtype"></a>`authtype`
 

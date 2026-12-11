@@ -10,7 +10,8 @@
 #
 # @param authpass
 #   Authentication password for the user. May be given as Sensitive; the
-#   createUser line is then marked Sensitive too (redacted in reports/PuppetDB).
+#   createUser line is then marked Sensitive too: redacted in reports and not
+#   submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
 #
 # @param authtype
 #   Authentication type for the user. SHA, SHA-256 or MD5
