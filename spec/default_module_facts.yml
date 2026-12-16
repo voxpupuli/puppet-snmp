@@ -40,3 +40,18 @@ snmpv3_user:
     authhash:  '0xdca540267cb695cab54e7d1002bba6cd6ac62ed94e8f532515f691d95130d632'
     privproto: 'usmAES256PrivProtocol'
     privhash:  '0x0ba772370e72de034ea9e8d132aa9236c728978ec136002fdcfb5b5d64f9aef3'
+  # SHA users as stored by Net-SNMP 5.8 for
+  # `createUser <user> SHA "authpass123" <privtype> "privpass456"`. DES and AES
+  # have the same privacy key; only the protocol differs.
+  sha_desuser:
+    engine:    '0x80001f88808cbaf97fabc71a6b00000000'
+    authproto: 'usmHMACSHA1AuthProtocol'
+    authhash:  '0x9736aa91737c6d98d34d9bc214f1273fc0ae3b29'
+    privproto: 'usmDESPrivProtocol'
+    privhash:  '0x445e237b2f3e6884865237ee48f94431'
+  sha_aesuser:
+    engine:    '0x80001f88808cbaf97fabc71a6b00000000'
+    authproto: 'usmHMACSHA1AuthProtocol'
+    authhash:  '0x9736aa91737c6d98d34d9bc214f1273fc0ae3b29'
+    privproto: 'usmAESPrivProtocol'
+    privhash:  '0x445e237b2f3e6884865237ee48f94431'

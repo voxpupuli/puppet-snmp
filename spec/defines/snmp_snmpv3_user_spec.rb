@@ -605,6 +605,40 @@ describe 'snmp::snmpv3_user' do
         }
       end
 
+      { 'DES' => 'sha_desuser', 'AES' => 'sha_aesuser' }.each do |stored, user|
+        %w[DES AES AES-256].each do |privtype|
+          describe "with correct passwords and privtype #{privtype} for #{user}" do
+            let(:title) { user }
+
+            let :params do
+              {
+                authpass: 'authpass123',
+                authtype: 'SHA',
+                privpass: 'privpass456',
+                privtype: privtype,
+              }
+            end
+
+            if privtype == stored
+              it { is_expected.not_to contain_file_line("create-snmpv3-user-#{user}") }
+            else
+              it {
+                is_expected.to contain_file_line("create-snmpv3-user-#{user}").with(
+                  line: "createUser #{user} SHA \"authpass123\" #{privtype} \"privpass456\"",
+                )
+              }
+            end
+          end
+        end
+
+        describe "with correct authpass and no privpass for #{user}" do
+          let(:title) { user }
+          let(:params) { { authpass: 'authpass123', authtype: 'SHA' } }
+
+          it { is_expected.to contain_file_line("create-snmpv3-user-#{user}") }
+        end
+      end
+
       { 'SHA' => 'sha_aes256user', 'MD5' => 'md5_aes256user', 'SHA-256' => 'sha256_aes256user' }.each do |authtype, user|
         describe "with correct authpass and AES-256 privpass for #{user}" do
           let(:title) { user }

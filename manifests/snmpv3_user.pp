@@ -73,8 +73,19 @@ define snmp::snmpv3_user (
       )
     }
 
-    # (re)create the user if at least one of the hashes is different
-    $create = ($authhash != $usm_user['authhash']) or ($privhash != $usm_user['privhash'])
+    # AES and DES derive the same 128-bit key from the same passphrase, so the
+    # hash alone can't tell them apart; compare the privacy protocol as well.
+    $privproto = empty($_privpass) ? {
+      true    => 'usmNoPrivProtocol',
+      default => $privtype ? {
+        'AES'     => 'usmAESPrivProtocol',
+        'AES-256' => 'usmAES256PrivProtocol',
+        'DES'     => 'usmDESPrivProtocol',
+      }
+    }
+
+    # (re)create the user if a hash or the privacy protocol is different
+    $create = ($authhash != $usm_user['authhash']) or ($privhash != $usm_user['privhash']) or ($privproto != $usm_user['privproto'])
   }
   else {
     # user is unknown
