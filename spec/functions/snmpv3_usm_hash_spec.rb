@@ -153,7 +153,7 @@ describe 'snmp::snmpv3_usm_hash' do
       is_expected.to run.with_params('SHA-999',
                                      '0x000000000000000000000002',
                                      'maplesyrup')
-                        .and_raise_error(/expects a match for Enum/)
+                        .and_raise_error(%r{expects a match for Enum})
     }
   end
 end
