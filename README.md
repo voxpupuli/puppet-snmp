@@ -182,6 +182,8 @@ To install a SNMP version 3 user for snmpd:
 ```puppet
 snmp::snmpv3_user { 'myuser':
   authpass => '1234auth',
+  # Optional: MD5, SHA (the default), SHA-256, SHA-384, or SHA-512.
+  authtype => 'SHA-384',
   privpass => '5678priv',
 }
 

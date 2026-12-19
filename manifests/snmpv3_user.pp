@@ -9,36 +9,28 @@
 #   }
 #
 # @param authpass
-#   Authentication password for the user. May be given as Sensitive; the
-#   createUser line is then marked Sensitive too: redacted in reports and not
-#   submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
+#   Authentication password for the user.
 #
 # @param authtype
-#   Authentication type for the user. SHA, SHA-256 or MD5
+#   Authentication type for the user. MD5, SHA, SHA-256, SHA-384, or SHA-512.
 #
 # @param privpass
-#   Encryption password for the user. May be given as Sensitive.
+#   Encryption password for the user.
 #
 # @param privtype
-#   Encryption type for the user. AES, AES-256 or DES
+#   Encryption type for the user.  AES or DES
 #
 # @param daemon
 #   Which daemon file in which to write the user.  snmpd or snmptrapd
 #
 define snmp::snmpv3_user (
-  Variant[String[8], Sensitive[String[8]]]           $authpass,
-  Enum['SHA','SHA-256','MD5']                         $authtype = 'SHA',
-  Optional[Variant[String[8], Sensitive[String[8]]]] $privpass = undef,
-  Enum['AES','AES-256','DES']                         $privtype = 'AES',
+  String[8]                 $authpass,
+  Enum['SHA','MD5','SHA-256','SHA-384','SHA-512'] $authtype = 'SHA',
+  Optional[String[8]]       $privpass = undef,
+  Enum['AES','DES']         $privtype = 'AES',
   Enum['snmpd','snmptrapd'] $daemon   = 'snmpd'
 ) {
   include snmp
-
-  # Unwrap Sensitive passwords for the hash calculation and the createUser
-  # line; the line is re-wrapped in Sensitive below if either was Sensitive.
-  $_sensitive = ($authpass =~ Sensitive) or ($privpass =~ Sensitive)
-  $_authpass = if $authpass =~ Sensitive { $authpass.unwrap } else { $authpass }
-  $_privpass = if $privpass =~ Sensitive { $privpass.unwrap } else { $privpass }
 
   if ($daemon == 'snmptrapd') and ($facts['os']['family'] != 'Debian') {
     $service_name   = 'snmptrapd'
@@ -46,31 +38,21 @@ define snmp::snmpv3_user (
     $service_name   = 'snmpd'
   }
 
-  $_cmd = $_privpass ? {
-    undef   => "createUser ${title} ${authtype} \"${_authpass}\"",
-    default => "createUser ${title} ${authtype} \"${_authpass}\" ${privtype} \"${_privpass}\""
+  $cmd = $privpass ? {
+    undef   => "createUser ${title} ${authtype} \"${authpass}\"",
+    default => "createUser ${title} ${authtype} \"${authpass}\" ${privtype} \"${privpass}\""
   }
-  $cmd = if $_sensitive { Sensitive($_cmd) } else { $_cmd }
 
   if ($title in $facts['snmpv3_user']) {
     # user details from config are available as fact
     $usm_user = $facts['snmpv3_user'][$title]
 
-    $authhash = snmp::snmpv3_usm_hash($authtype, $usm_user['engine'], $_authpass)
+    $authhash = snmp::snmpv3_usm_hash($authtype, $usm_user['engine'], $authpass)
 
-# privacy protocol key may be empty; truncate to the required key length
-# AES-256 requires a 256-bit localized key, while AES and DES use 128 bits.
-    $privhash = empty($_privpass) ? {
+    # privacy protocol key may be empty; truncate to 128 bits if used
+    $privhash = empty($privpass) ? {
       true    => '',
-      default => snmp::snmpv3_usm_hash(
-        $authtype,
-        $usm_user['engine'],
-        $_privpass,
-        $privtype == 'AES-256' ? {
-          true    => 256,
-          default => 128,
-        }
-      )
+      default => snmp::snmpv3_usm_hash($authtype, $usm_user['engine'], $privpass, 128)
     }
 
     # (re)create the user if at least one of the hashes is different

@@ -841,33 +841,31 @@ The following parameters are available in the `snmp::snmpv3_user` defined type:
 
 ##### <a name="-snmp--snmpv3_user--authpass"></a>`authpass`
 
-Data type: `Variant[String[8], Sensitive[String[8]]]`
+Data type: `String[8]`
 
-Authentication password for the user. May be given as Sensitive; the
-createUser line is then marked Sensitive too: redacted in reports and not
-submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
+Authentication password for the user.
 
 ##### <a name="-snmp--snmpv3_user--authtype"></a>`authtype`
 
-Data type: `Enum['SHA','SHA-256','MD5']`
+Data type: `Enum['SHA','MD5','SHA-256','SHA-384','SHA-512']`
 
-Authentication type for the user. SHA, SHA-256 or MD5
+Authentication type for the user. MD5, SHA, SHA-256, SHA-384, or SHA-512.
 
 Default value: `'SHA'`
 
 ##### <a name="-snmp--snmpv3_user--privpass"></a>`privpass`
 
-Data type: `Optional[Variant[String[8], Sensitive[String[8]]]]`
+Data type: `Optional[String[8]]`
 
-Encryption password for the user. May be given as Sensitive.
+Encryption password for the user.
 
 Default value: `undef`
 
 ##### <a name="-snmp--snmpv3_user--privtype"></a>`privtype`
 
-Data type: `Enum['AES','AES-256','DES']`
+Data type: `Enum['AES','DES']`
 
-Encryption type for the user. AES, AES-256 or DES
+Encryption type for the user.  AES or DES
 
 Default value: `'AES'`
 
