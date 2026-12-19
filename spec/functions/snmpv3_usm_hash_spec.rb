@@ -107,6 +107,16 @@ describe 'snmp::snmpv3_usm_hash' do
     }
   end
 
+  describe 'with SHA-384 hash extended to 256 bits for AES-256' do
+    it {
+      is_expected.to run.with_params('SHA-384',
+                                     '0x80001f88808cbaf97fabc71a6b00000000',
+                                     'privpass456',
+                                     256)
+                        .and_return('0x94fa31d233413bb7b42ff72b452ff56448a2d7f61cc2a9283da103baec7c8c91')
+    }
+  end
+
   describe 'with SHA-512 hash' do
     it {
       is_expected.to run.with_params('SHA-512', '0x000000000000000000000002', 'maplesyrup')
@@ -118,6 +128,32 @@ describe 'snmp::snmpv3_usm_hash' do
     it {
       is_expected.to run.with_params('SHA-512', '0x000000000000000000000002', 'maplesyrup', 128)
                         .and_return('0x22a5a36cedfcc085807a128d7bc6c238')
+    }
+  end
+
+  describe 'with SHA-512 hash truncated to 128 bits for AES' do
+    it {
+      is_expected.to run.with_params('SHA-512', '0x80001f88808cbaf97fabc71a6b00000000', 'privpass456', 128)
+                        .and_return('0x5df8febcf2f2b415566ba24a35710e90')
+    }
+  end
+
+  describe 'with SHA-512 hash extended to 256 bits for AES-256' do
+    it {
+      is_expected.to run.with_params('SHA-512',
+                                     '0x80001f88808cbaf97fabc71a6b00000000',
+                                     'privpass456',
+                                     256)
+                        .and_return('0x5df8febcf2f2b415566ba24a35710e90f6e7aa97ced1a4833388cd9e442e1732')
+    }
+  end
+
+  describe 'with unsupported authentication type' do
+    it {
+      is_expected.to run.with_params('SHA-999',
+                                     '0x000000000000000000000002',
+                                     'maplesyrup')
+                        .and_raise_error(/expects a match for Enum/)
     }
   end
 end
