@@ -9,6 +9,27 @@ describe 'snmp::snmpv3_user' do
         facts
       end
 
+      %w[SHA-384 SHA-512].each do |authtype|
+        describe "with #{authtype} authentication" do
+          let(:title) { "my#{authtype.delete('-')}user" }
+
+          let(:params) do
+            {
+              authpass: 'myauthpass',
+              authtype: authtype,
+              privpass: 'myprivpass',
+            }
+          end
+
+          it {
+            is_expected.to compile
+            is_expected.to contain_file_line("create-snmpv3-user-#{title}").with(
+              line: "createUser #{title} #{authtype} \"myauthpass\" AES \"myprivpass\"",
+            )
+          }
+        end
+      end
+
       case facts[:osfamily]
       when 'RedHat'
         describe 'with default settings' do

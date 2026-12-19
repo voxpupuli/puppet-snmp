@@ -182,6 +182,8 @@ To install a SNMP version 3 user for snmpd:
 ```puppet
 snmp::snmpv3_user { 'myuser':
   authpass => '1234auth',
+  # Optional: MD5, SHA (the default), SHA-256, SHA-384, or SHA-512.
+  authtype => 'SHA-384',
   privpass => '5678priv',
 }
 
@@ -225,7 +227,21 @@ snmp::snmpv3_user { 'myuser':
 > **Note:** AES-256 privacy support requires a Net-SNMP build that includes the
 > relevant AES-256/Blumenthal AES functionality. Availability may vary depending
 > on the Net-SNMP version and build options provided by the target operating system.
-The `authtype` parameter supports `MD5`, `SHA`, and `SHA-256`. The default remains `SHA`.
+
+SHA-384 and SHA-512 authentication require Net-SNMP 5.8 or later built with
+RFC 7860 support. For example, to create a user with SHA-512 authentication
+and the default AES privacy protocol:
+
+```puppet
+snmp::snmpv3_user { 'sha512user':
+  authpass => 'myauthpass',
+  authtype => 'SHA-512',
+  privpass => 'myprivpass',
+}
+```
+
+The `authtype` parameter supports `MD5`, `SHA`, `SHA-256`, `SHA-384`, and
+`SHA-512`. The default remains `SHA`.
 
 ### Access Control
 

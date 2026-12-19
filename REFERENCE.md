@@ -849,9 +849,9 @@ submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
 
 ##### <a name="-snmp--snmpv3_user--authtype"></a>`authtype`
 
-Data type: `Enum['SHA','SHA-256','MD5']`
+Data type: `Enum['SHA','SHA-256','SHA-384','SHA-512','MD5']`
 
-Authentication type for the user. SHA, SHA-256 or MD5
+Authentication type for the user. SHA, SHA-256, SHA-384, SHA-512 or MD5
 
 Default value: `'SHA'`
 
