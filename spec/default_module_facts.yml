@@ -20,3 +20,23 @@ snmpv3_user:
     authhash:  '0x6695febc9288e36282235fc7151f128497b38f3f'
     privproto: 'usmNoPrivProtocol'
     privhash:  ''
+  # AES-256 users as stored by Net-SNMP 5.9.1 for
+  # `createUser <user> <authtype> "authpass123" AES-256 "privpass456"`
+  sha_aes256user:
+    engine:    '0x80001f88808cbaf97fabc71a6b00000000'
+    authproto: 'usmHMACSHA1AuthProtocol'
+    authhash:  '0x9736aa91737c6d98d34d9bc214f1273fc0ae3b29'
+    privproto: 'usmAES256PrivProtocol'
+    privhash:  '0x445e237b2f3e6884865237ee48f94431dabf8583c99bba67122906bffccc9605'
+  md5_aes256user:
+    engine:    '0x80001f88808cbaf97fabc71a6b00000000'
+    authproto: 'usmHMACMD5AuthProtocol'
+    authhash:  '0xfeb3148f9a92d541b72472cce49a36d7'
+    privproto: 'usmAES256PrivProtocol'
+    privhash:  '0x70ca98972b44a8df72cf471d9fdae6444cdc58593ad005a2a7963670816350d0'
+  sha256_aes256user:
+    engine:    '0x80001f88808cbaf97fabc71a6b00000000'
+    authproto: 'usmHMAC192SHA256AuthProtocol'
+    authhash:  '0xdca540267cb695cab54e7d1002bba6cd6ac62ed94e8f532515f691d95130d632'
+    privproto: 'usmAES256PrivProtocol'
+    privhash:  '0x0ba772370e72de034ea9e8d132aa9236c728978ec136002fdcfb5b5d64f9aef3'

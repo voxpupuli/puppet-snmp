@@ -1,6 +1,6 @@
 {
   "name": "puppet-snmp",
-  "version": "8.0.0",
+  "version": "8.1.0",
   "author": "Vox Pupuli",
   "summary": "Simple Network Management Protocol is for monitoring network and computer equipment. Net-SNMP implements v1, v2c, and v3 on both IPv4 and IPv6.",
   "license": "Apache-2.0",
@@ -15,11 +15,11 @@
   "dependencies": [
     {
       "name": "puppetlabs/stdlib",
-      "version_requirement": ">= 5.2.0 < 10.0.0"
+      "version_requirement": ">= 5.2.0 < 11.0.0"
     },
     {
       "name": "puppet/systemd",
-      "version_requirement": ">= 2.5.1 < 10.0.0"
+      "version_requirement": ">= 2.5.1 < 12.0.0"
     }
   ],
   "operatingsystem_support": [
@@ -97,7 +97,7 @@
   "requirements": [
     {
       "name": "openvox",
-      "version_requirement": ">= 8.19.0 < 9.0.0"
+      "version_requirement": ">= 8.19.0 < 10.0.0"
     }
   ]
 }

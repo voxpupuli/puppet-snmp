@@ -184,8 +184,21 @@ snmp::snmpv3_user { 'myuser':
   authpass => '1234auth',
   privpass => '5678priv',
 }
+
 class { 'snmp':
   snmpd_config => [ 'rouser myuser authPriv' ],
+}
+```
+
+The passwords may be passed as `Sensitive` (e.g. via Hiera `lookup_options`
+`convert_to: Sensitive`); the generated `createUser` line is then marked
+`Sensitive` as well, so it is redacted in reports and not submitted to
+OpenVoxDB/PuppetDB (the catalog delivered to the agent still contains it):
+
+```puppet
+snmp::snmpv3_user { 'myuser':
+  authpass => Sensitive('1234auth'),
+  privpass => Sensitive('5678priv'),
 }
 ```
 
@@ -199,7 +212,23 @@ snmp::snmpv3_user { 'myuser':
 }
 ```
 
+To create a SNMP version 3 user with SHA-256 authentication and AES-256 privacy:
+
+```puppet
+snmp::snmpv3_user { 'myuser':
+  authpass => 'myauthpass',
+  authtype => 'SHA-256',
+  privpass => 'myprivpass',
+  privtype => 'AES-256',
+}
+```
+> **Note:** AES-256 privacy support requires a Net-SNMP build that includes the
+> relevant AES-256/Blumenthal AES functionality. Availability may vary depending
+> on the Net-SNMP version and build options provided by the target operating system.
+The `authtype` parameter supports `MD5`, `SHA`, and `SHA-256`. The default remains `SHA`.
+
 ### Access Control
+
 
 With traditional access control, you can give a simple password and (optional) network restriction:
 ```puppet
