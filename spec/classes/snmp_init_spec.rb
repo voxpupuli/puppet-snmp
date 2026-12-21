@@ -551,9 +551,9 @@ describe 'snmp' do
         it {
           is_expected.to contain_file('snmpd.conf').with(
             ensure: 'present',
-            mode: '0600',
+            mode: '0640',
             owner: 'root',
-            group: 'root',
+            group: 'Debian-snmp',
             path: '/etc/snmp/snmpd.conf',
           ).that_requires('Package[snmpd]').that_notifies('Service[snmpd]')
         }
@@ -581,9 +581,9 @@ describe 'snmp' do
         it {
           is_expected.to contain_file('snmptrapd.conf').with(
             ensure: 'present',
-            mode: '0600',
+            mode: '0640',
             owner: 'root',
-            group: 'root',
+            group: 'Debian-snmp',
             path: '/etc/snmp/snmptrapd.conf',
           ).that_requires('Package[snmpd]').that_notifies('Service[snmpd]')
         }
