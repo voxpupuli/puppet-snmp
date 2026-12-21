@@ -481,6 +481,17 @@ describe 'snmp' do
           end
         end
 
+        describe 'rw_community => "a" and rw_community6 => "b"' do
+          let(:params) { { rw_community: 'a', rw_community6: 'b' } }
+
+          it 'contains File[snmpd.conf] with rwcommunity and rwcommunity6 lines' do
+            is_expected.to contain_file('snmpd.conf')
+              .with_content(%r{^rwcommunity a 127.0.0.1$})
+              .with_content(%r{^rwcommunity6 b ::1$})
+              .without_content(%r{^rocommunity6 b })
+          end
+        end
+
         describe 'master => true' do
           let(:params) { { master: true } }
 
