@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v9.0.0](https://github.com/voxpupuli/puppet-snmp/tree/v9.0.0) (2026-12-21)
+
+[Full Changelog](https://github.com/voxpupuli/puppet-snmp/compare/v8.1.0...v9.0.0)
+
+**Breaking changes:**
+
+- Drop support for EOL Debian 11 [\#347](https://github.com/voxpupuli/puppet-snmp/pull/347) ([kenyon](https://github.com/kenyon))
+
+**Implemented enhancements:**
+
+- Add support for Ubuntu 26.04 [\#346](https://github.com/voxpupuli/puppet-snmp/pull/346) ([kenyon](https://github.com/kenyon))
+- Add SHA-384 and SHA-512 SNMPv3 auth [\#343](https://github.com/voxpupuli/puppet-snmp/pull/343) ([narendarreddybomma](https://github.com/narendarreddybomma))
+
+**Merged pull requests:**
+
+- snmpv3\_user: accept Sensitive authpass/privpass [\#328](https://github.com/voxpupuli/puppet-snmp/pull/328) ([Scholdan](https://github.com/Scholdan))
+
 ## [v8.1.0](https://github.com/voxpupuli/puppet-snmp/tree/v8.1.0) (2026-12-10)
 
 [Full Changelog](https://github.com/voxpupuli/puppet-snmp/compare/v8.0.0...v8.1.0)
@@ -22,8 +39,7 @@ These should not affect the functionality of the module.
 
 **Breaking changes:**
 
-- Drop EOL Debian 9 and 10 leftovers [\#320](https://github.com/voxpupuli/puppet-snmp/pull/320) ([alaunay](https://github.com/alaunay))
-- Drop EOL Ubuntu 18.04 and 20.04 [\#319](https://github.com/voxpupuli/puppet-snmp/pull/319) ([alaunay](https://github.com/alaunay))
+- Drop EOL Ubuntu 20.04 [\#319](https://github.com/voxpupuli/puppet-snmp/pull/319) ([alaunay](https://github.com/alaunay))
 - Drop puppet, update openvox minimum version to 8.19 [\#314](https://github.com/voxpupuli/puppet-snmp/pull/314) ([TheMeier](https://github.com/TheMeier))
 
 **Implemented enhancements:**
@@ -44,10 +60,6 @@ These should not affect the functionality of the module.
 - Feature Request: Add AES-256 privacy support for SNMPv3 users [\#331](https://github.com/voxpupuli/puppet-snmp/issues/331)
 - Feature Request: Add SHA-256 authentication support for SNMPv3 users [\#329](https://github.com/voxpupuli/puppet-snmp/issues/329)
 - Forge module dependencies mismatch [\#325](https://github.com/voxpupuli/puppet-snmp/issues/325)
-
-**Merged pull requests:**
-
-- Allow puppet/systemd 9.x [\#326](https://github.com/voxpupuli/puppet-snmp/pull/326) ([ndubois](https://github.com/ndubois))
 
 ## [v7.3.0](https://github.com/voxpupuli/puppet-snmp/tree/v7.3.0) (2025-06-06)
 
