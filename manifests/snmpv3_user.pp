@@ -14,7 +14,7 @@
 #   submitted to OpenVoxDB/PuppetDB (the agent's catalog still contains it).
 #
 # @param authtype
-#   Authentication type for the user. SHA, SHA-256 or MD5
+#   Authentication type for the user. SHA, SHA-256, SHA-384, SHA-512 or MD5
 #
 # @param privpass
 #   Encryption password for the user. May be given as Sensitive.
@@ -27,7 +27,7 @@
 #
 define snmp::snmpv3_user (
   Variant[String[8], Sensitive[String[8]]]           $authpass,
-  Enum['SHA','SHA-256','MD5']                         $authtype = 'SHA',
+  Enum['SHA','SHA-256','SHA-384','SHA-512','MD5']      $authtype = 'SHA',
   Optional[Variant[String[8], Sensitive[String[8]]]] $privpass = undef,
   Enum['AES','AES-256','DES']                         $privtype = 'AES',
   Enum['snmpd','snmptrapd'] $daemon   = 'snmpd'

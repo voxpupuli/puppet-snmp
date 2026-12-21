@@ -6,7 +6,7 @@ Puppet::Functions.create_function(:'snmp::snmpv3_usm_hash') do
   # The algorithm is implemented according to RFC-3414 sections A.2.1/A.2.2.
   #
   # @param authtype The authentication type to calculate. This must be 'SHA',
-  # 'SHA-256' or 'MD5'.
+  # 'SHA-256', 'SHA-384', 'SHA-512' or 'MD5'.
   #
   # @param engine The SNMP engine used. The value is used as salt and must
   # match the value used by the SNMP daemon.
@@ -23,7 +23,7 @@ Puppet::Functions.create_function(:'snmp::snmpv3_usm_hash') do
   # @return [String] The calculated hash.
   #
   dispatch :snmpv3_usm_hash do
-    required_param "Enum['SHA','SHA-256','MD5']", :authtype
+    required_param "Enum['SHA','SHA-256','SHA-384','SHA-512','MD5']", :authtype
     required_param 'String', :engine
     required_param 'String[8]', :passphrase
     optional_param 'Integer', :bits
@@ -39,6 +39,10 @@ Puppet::Functions.create_function(:'snmp::snmpv3_usm_hash') do
                         Digest::SHA1.new
                       when 'SHA-256'
                         Digest::SHA256.new
+                      when 'SHA-384'
+                        Digest::SHA384.new
+                      when 'SHA-512'
+                        Digest::SHA512.new
                       when 'MD5'
                         Digest::MD5.new
                       end
