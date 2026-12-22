@@ -607,7 +607,7 @@ Default value: `undef`
 
 Data type: `Stdlib::Ensure::Service`
 
-Ensure if service is running or stopped.
+Ensure if service is running or stopped. Also applies to snmptrapd.socket on Debian.
 
 Default value: `'stopped'`
 
@@ -624,7 +624,7 @@ Default value: `'snmptrapd'`
 
 Data type: `Boolean`
 
-Start service at boot.
+Start service at boot. Also applies to snmptrapd.socket on Debian.
 
 Default value: `false`
 

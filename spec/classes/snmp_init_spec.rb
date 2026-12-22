@@ -539,6 +539,7 @@ describe 'snmp' do
           let(:params) { { manage_snmptrapd: false } }
 
           it { is_expected.to contain_file('snmpd.sysconfig').without_content(%r{TRAPDRUN|TRAPDOPTS}) }
+          it { is_expected.not_to contain_service('snmptrapd.socket') }
         end
 
         it {
@@ -609,6 +610,13 @@ describe 'snmp' do
         }
 
         it {
+          is_expected.to contain_service('snmptrapd.socket').with(
+            ensure: 'stopped',
+            enable: false,
+          ).that_requires('Package[snmptrapd]').that_comes_before('Service[snmptrapd]')
+        }
+
+        it {
           is_expected.to contain_systemd__dropin_file('snmpd.conf').with_unit('snmpd.service')
         }
 
@@ -653,6 +661,25 @@ describe 'snmp' do
               path: '/var/lib/snmp',
             ).that_requires('Package[snmpd]')
           }
+        end
+
+        describe 'trap_service_ensure => running and trap_service_enable => true' do
+          let :params do
+            {
+              trap_service_ensure: 'running',
+              trap_service_enable: true,
+            }
+          end
+
+          it { is_expected.to contain_service('snmptrapd.socket').with(ensure: 'running', enable: true) }
+          it { is_expected.to contain_service('snmptrapd').with(ensure: 'running', enable: true) }
+        end
+
+        describe 'manage_packages => false' do
+          let(:params) { { manage_packages: false } }
+
+          it { is_expected.to compile.with_all_deps }
+          it { is_expected.to contain_service('snmptrapd.socket').that_comes_before('Service[snmptrapd]') }
         end
 
         describe 'service_ensure => stopped and trap_service_ensure => running' do

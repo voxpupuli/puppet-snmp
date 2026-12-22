@@ -208,14 +208,14 @@
 #   Commandline options passed to snmptrapd via init script.
 #
 # @param trap_service_ensure
-#   Ensure if service is running or stopped.
+#   Ensure if service is running or stopped. Also applies to snmptrapd.socket on Debian.
 #
 # @param trap_service_name
 #   Name of SNMP service
 #   Only set this if your platform is not supported or you know what you are doing.
 #
 # @param trap_service_enable
-#   Start service at boot.
+#   Start service at boot. Also applies to snmptrapd.socket on Debian.
 #
 # @param trap_service_hasstatus
 #   Service has status command.
@@ -534,6 +534,13 @@ class snmp (
       notify  => Service['snmptrapd'],
     }
 
+    # snmptrapd runs unprivileged and gets port 162 from its socket
+    service { 'snmptrapd.socket':
+      ensure => $trap_service_ensure_real,
+      enable => $trap_service_enable_real,
+      before => Service['snmptrapd'],
+    }
+
     service { 'snmptrapd':
       ensure     => $trap_service_ensure_real,
       name       => $trap_service_name,
@@ -545,7 +552,7 @@ class snmp (
     }
 
     if $manage_packages {
-      Package['snmptrapd'] -> Service['snmptrapd']
+      Package['snmptrapd'] -> Service['snmptrapd.socket', 'snmptrapd']
     }
   }
 
